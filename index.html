@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="ar">
+<head>
+<meta charset="UTF-8">
+<title>قسم تكنولوجيا المعلومات</title>
+
+<style>
+  body {
+    background: #c27bff;
+    font-family: Arial;
+    direction: rtl;
+    padding: 15px;
+  }
+
+  .card {
+    background: #f9bfe0;
+    padding: 15px;
+    margin-bottom: 15px;
+    border-radius: 15px;
+  }
+
+  .logo img {
+    width: 120px;
+  }
+
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    background: #f9bfe0;
+  }
+
+  table, th, td {
+    border: 1px solid #555;
+    padding: 6px;
+    text-align: center;
+  }
+
+  .btn {
+    padding: 8px 15px;
+    border: none;
+    border-radius: 8px;
+    background: #fff;
+    margin-bottom: 10px;
+  }
+</style>
+
+</head>
+<body>
+
+<button id="langBtn" class="btn">English</button>
+
+<div class="card logo">
+  <img src="university.png">
+</div>
+
+<div class="card">
+  <h2 class="lang" data-ar="قسم تكنولوجيا المعلومات" data-en="IT Department">
+    قسم تكنولوجيا المعلومات
+  </h2>
+
+  <p class="lang" data-ar="يهتم هذا القسم بتعليم الطلاب في مجال التقنية." data-en="This department teaches students in technology fields.">
+    يهتم هذا القسم بتعليم الطلاب في مجال التقنية.
+  </p>
+</div>
+
+<div class="card">
+  <h3 class="lang" data-ar="المواد:" data-en="Subjects:">المواد:</h3>
+  <ul>
+    <li class="lang" data-ar="أساسيات البرمجة" data-en="Programming Basics">أساسيات البرمجة</li>
+    <li class="lang" data-ar="الشبكات" data-en="Networks">الشبكات</li>
+    <li class="lang" data-ar="تطوير الويب" data-en="Web Development">تطوير الويب</li>
+  </ul>
+
+  <h3 class="lang" data-ar="التخصصات:" data-en="Majors:">التخصصات:</h3>
+
+  <ul>
+    <li class="lang" data-ar="الذكاء الاصطناعي" data-en="AI">الذكاء الاصطناعي</li>
+    <li class="lang" data-ar="تطوير التطبيقات" data-en="Apps Development">تطوير التطبيقات</li>
+    <li class="lang" data-ar="أمن المعلومات" data-en="Cyber Security">أمن المعلومات</li>
+  </ul>
+</div>
+
+<div class="card">
+  <h3 class="lang" data-ar="جدول الدوام" data-en="Schedule">جدول الدوام:</h3>
+
+  <table>
+    <tr>
+      <th class="lang" data-ar="اليوم" data-en="Day">اليوم</th>
+      <th class="lang" data-ar="الوقت" data-en="Time">الوقت</th>
+      <th class="lang" data-ar="الحضور" data-en="Attend">الحضور</th>
+    </tr>
+
+    <tr>
+      <td class="lang" data-ar="الأحد" data-en="Sunday">الأحد</td>
+      <td>5 - 6</td>
+      <td><img src="telegram.png" width="20"></td>
+    </tr>
+
+    <tr>
+      <td class="lang" data-ar="الإثنين" data-en="Monday">الإثنين</td>
+      <td>9 - 10</td>
+      <td><img src="zoom.png" width="20"></td>
+    </tr>
+
+    <tr>
+      <td class="lang" data-ar="الثلاثاء" data-en="Tuesday">الثلاثاء</td>
+      <td>4:30 - 5</td>
+      <td><img src="telegram.png" width="20"></td>
+    </tr>
+
+    <tr>
+      <td class="lang" data-ar="الأربعاء" data-en="Wednesday">الأربعاء</td>
+      <td>7 - 8</td>
+      <td><img src="zoom.png" width="20"></td>
+    </tr>
+
+    <tr>
+      <td class="lang" data-ar="الخميس" data-en="Thursday">الخميس</td>
+      <td>8 - 9</td>
+      <td><img src="telegram.png" width="20"></td>
+    </tr>
+  </table>
+</div>
+
+<div class="card">
+  <h3 class="lang" data-ar="نموذج التسجيل" data-en="Registration Form">نموذج التسجيل</h3>
+
+  <label class="lang" data-ar="الاسم:" data-en="Name:">الاسم:</label>
+  <input type="text"><br><br>
+
+  <label class="lang" data-ar="الجوال:" data-en="Phone:">الجوال:</label>
+  <input type="text"><br><br>
+
+  <label class="lang" data-ar="البريد الإلكتروني:" data-en="Email:">البريد الإلكتروني:</label>
+  <input type="email"><br><br>
+  <label class="lang" data-ar="التخصص:" data-en="Major:">التخصص:</label>
+  <select>
+    <option class="lang" data-ar="الذكاء الاصطناعي" data-en="AI">الذكاء الاصطناعي</option>
+    <option class="lang" data-ar="تطوير التطبيقات" data-en="Apps Development">تطوير التطبيقات</option>
+    <option class="lang" data-ar="أمن المعلومات" data-en="Cyber Security">أمن المعلومات</option>
+  </select><br><br>
+
+  <button class="btn lang" data-ar="إرسال" data-en="Submit">إرسال</button>
+</div>
+
+<script>
+let lang = "ar";
+
+document.getElementById("langBtn").onclick = function() {
+  const items = document.querySelectorAll(".lang");
+
+  if (lang === "ar") {
+    lang = "en";
+    this.textContent = "العربية";
+    items.forEach(el => el.textContent = el.getAttribute("data-en"));
+  } else {
+    lang = "ar";
+    this.textContent = "English";
+    items.forEach(el => el.textContent = el.getAttribute("data-ar"));
+  }
+};
+</script>
+
+</body>
+</html>
